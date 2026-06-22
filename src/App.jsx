@@ -45,6 +45,15 @@ export default function App() {
 
   }
 
+  function handleEditTodo(index, newValue) {
+    let newTodoList = [...todos];
+    newTodoList[index] = {...newTodoList[index],
+    input: newValue
+  };
+  setTodos(newTodoList);
+  handleSaveData(newTodoList);
+}
+
   function handleSaveData(currTodos) {
     localStorage.setItem('todo-app', JSON.stringify({todos : currTodos}));
   }
@@ -59,7 +68,7 @@ export default function App() {
     <>
     <Header todos={todos}/>
     <Tabs selectedTab={selectedTab} setSelectedTab={setSelectedTab} todos={todos}/>
-    <TodoList handleCompleteTodo={handleCompleteTodo} handleDeleteTodo={handleDeleteTodo} selectedTab={selectedTab} todos={todos}/>
+    <TodoList handleCompleteTodo={handleCompleteTodo} handleDeleteTodo={handleDeleteTodo} handleEditTodo={handleEditTodo} selectedTab={selectedTab} todos={todos}/>
     <TodoInput handleAddTodo={handleAddTodo}/>
     </>
   )
